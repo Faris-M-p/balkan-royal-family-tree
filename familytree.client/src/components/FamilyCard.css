@@ -1,0 +1,106 @@
+.member-card {
+  width: 280px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  background: #ffffff;
+  margin: 16px;
+  border: 3px solid;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.member-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.member-header {
+  position: relative;
+  padding: 20px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.member-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gender-icon {
+  font-size: 48px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.member-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.member-details {
+  padding: 20px;
+}
+
+.member-name {
+  margin: 0 0 8px 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c3e50;
+  text-align: center;
+}
+
+.member-relation {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  color: #7f8c8d;
+  text-align: center;
+  font-style: italic;
+}
+
+.member-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #495057;
+}
+
+.info-item strong {
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .member-card {
+    width: 100%;
+    max-width: 320px;
+    margin: 12px auto;
+  }
+  
+  .member-name {
+    font-size: 20px;
+  }
+  
+  .gender-icon {
+    font-size: 40px;
+  }
+} 

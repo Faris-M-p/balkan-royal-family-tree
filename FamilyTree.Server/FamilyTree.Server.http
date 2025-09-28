@@ -1,0 +1,6 @@
+@FamilyTree.Server_HostAddress = http://localhost:5170
+
+GET {{FamilyTree.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

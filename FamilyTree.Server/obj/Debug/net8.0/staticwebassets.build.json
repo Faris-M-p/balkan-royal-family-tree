@@ -1,0 +1,23 @@
+{
+  "Version": 1,
+  "Hash": "M081HpchhxiQRduR4mFAPlNF0/YX55zSsyRyLSLsI+Y=",
+  "Source": "FamilyTree.Server",
+  "BasePath": "_content/FamilyTree.Server",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [
+    {
+      "Identity": "D:\\WORKAREA\\FamilyTree\\familytree.client\\familytree.client.esproj",
+      "Version": 2,
+      "Source": "familytree.client",
+      "GetPublishAssetsTargets": "GetCurrentProjectPublishStaticWebAssetItems",
+      "AdditionalPublishProperties": "Configuration=Debug;Platform=AnyCPU",
+      "AdditionalPublishPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained",
+      "GetBuildAssetsTargets": "GetCurrentProjectBuildStaticWebAssetItems",
+      "AdditionalBuildProperties": "Configuration=Debug;Platform=AnyCPU",
+      "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
+    }
+  ],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
