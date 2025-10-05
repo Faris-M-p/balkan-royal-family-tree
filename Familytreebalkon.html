@@ -9,6 +9,7 @@
             margin: 0;
             height: 100%;
             overflow: hidden;
+            font-family: Arial, sans-serif;
         }
         #tree {
             width: 100%;
@@ -21,85 +22,63 @@
     <script>
         // Initialize the FamilyTree instance
         var family = new FamilyTree(document.getElementById('tree'), {
-            // Configuration for the visual style and behavior
-            template: 'hugo', 
-            scaleInitial: FamilyTree.match.boundary, // Fit the tree to the initial screen size
-            mouseScrool: FamilyTree.none, // Disable mouse wheel zoom
-            
+            template: 'tommy',
+            scaleInitial: FamilyTree.match.boundary, // Fit tree initially
+            mouseScrool: FamilyTree.none,     // Enable zoom with mouse wheel
+            //nodeTreeMenu: true,                      // Expand/Collapse icon on all nodes
+           // search: true,                            // Enable search box
+            //connectors: { type: 'curve' },           // Curved connectors for elegance
+            //siblingSeparation: 90,                   // Better spacing between siblings
+           // levelSeparation: 120,                    // Better spacing between generations
+           nodeTreeMenu: {
+                    expandCollapse: true
+                },
             // Define data binding for the template fields
             nodeBinding: {
                 field_0: 'name', 
-                field_1: 'title', // Used for roles (e.g., 'Duke of Edinburgh')
+                field_1: 'title',
+                field_2: 'surname', // Added surname fields
                 img_0: 'photo'
             },
 
-            // Node Menu for individual node actions (Edit, Details)
+            // Node Menu (right-click or 3-dot menu on each node)
             nodeMenu: {
                 details: { text: 'Details' }, 
                 edit: { text: 'Edit' },
+                remove: { text: 'Remove' }
             },
-            nodeTreeMenu: true, // Enables the small expand/collapse icon on nodes with children
-            
-            // Set the King George VI as the main root to control the top-down display
-            roots: [1], 
+
+            // Root node to start from (King George VI)
+            roots: [1]
         });
 
         // Load the data for the British Royal Family
         family.load([
-            // =================================================================
-            // Generation 1 (King George VI and Queen Elizabeth The Queen Mother)
-            // =================================================================
-            // Using placeholder URLs for images from Balkan Demos
-            { id: 1, pids: [2], name: "King George VI", title: "The King", gender: "male", photo: 'https://cdn.balkan.app/shared/f1.png' },
-            { id: 2, pids: [1], name: "Queen Elizabeth", title: "The Queen Mother", gender: "female", photo: 'https://cdn.balkan.app/shared/f2.png' },
+            // Generation 1
+            { id: 1, pids: [2], name: "George VI", surname: "Windsor", title: "King", gender: "male", photo: 'https://cdn.balkan.app/shared/f1.png' },
+            { id: 2, pids: [1], name: "Elizabeth", surname: "Bowes-Lyon", title: "The Queen Mother", gender: "female", photo: 'https://cdn.balkan.app/shared/f2.png' },
             
-            // =================================================================
-            // Generation 2 (Children of King George VI & Queen Elizabeth)
-            // =================================================================
-            
-            // Queen Elizabeth II and Prince Philip (Parents of the next generation)
-            { id: 3, mid: 2, fid: 1, pids: [4], name: "Queen Elizabeth II", title: "The Queen", gender: "female", photo: 'https://cdn.balkan.app/shared/f3.png' },
-            { id: 4, pids: [3], name: "Prince Philip", title: "Duke of Edinburgh", gender: "male", photo: 'https://cdn.balkan.app/shared/f4.png' },
-            
-            // Princess Margaret (Sibling of Elizabeth II)
-            { id: 13, mid: 2, fid: 1, name: "Princess Margaret", title: "The Countess of Snowdon", gender: "female", photo: 'https://cdn.balkan.app/shared/f7.png' },
+            // Generation 2
+            { id: 3, mid: 2, fid: 1, pids: [4], name: "Elizabeth II", surname: "Windsor", title: "Queen", gender: "female", photo: 'https://cdn.balkan.app/shared/f3.png' },
+            { id: 4, pids: [3], name: "Philip", surname: "Mountbatten", title: "Duke of Edinburgh", gender: "male", photo: 'https://cdn.balkan.app/shared/f4.png' },
+            { id: 13, mid: 2, fid: 1, name: "Margaret", surname: "Windsor", title: "Countess of Snowdon", gender: "female", photo: 'https://cdn.balkan.app/shared/f7.png' },
 
-            // =================================================================
-            // Generation 3 (Children of Elizabeth II & Philip) - Siblings
-            // =================================================================
-            
-            // Prince Charles (ID 5) - Key for multiple spouses
-            // Charles is linked to two partners (6 and 7) via the pids array.
-            { id: 5, mid: 3, fid: 4, pids: [6, 7], name: "Charles III", title: "Prince of Wales (then King)", gender: "male", photo: 'https://cdn.balkan.app/shared/f8.png' },
-            
-            // Spouses of Charles (6 and 7)
-            { id: 6, pids: [5], name: "Camilla", title: "Duchess of Cornwall", gender: "female", photo: 'https://cdn.balkan.app/shared/f9.png' },
-            { id: 7, pids: [5], name: "Diana", title: "Princess of Wales", gender: "female", photo: 'https://cdn.balkan.app/shared/f10.png' },
+            // Generation 3
+            { id: 5, mid: 3, fid: 4, pids: [6, 7], name: "Charles III", surname: "Windsor", title: "Prince of Wales (then King)", gender: "male", photo: 'https://cdn.balkan.app/shared/f8.png' },
+            { id: 6, pids: [5], name: "Camilla", surname: "Parker Bowles", title: "Duchess of Cornwall", gender: "female", photo: 'https://cdn.balkan.app/shared/f9.png' },
+            { id: 7, pids: [5], name: "Diana", surname: "Spencer", title: "Princess of Wales", gender: "female", photo: 'https://cdn.balkan.app/shared/f10.png' },
+            { id: 10, mid: 3, fid: 4, name: "Anne", surname: "Windsor", title: "Princess Royal", gender: "female", photo: 'https://cdn.balkan.app/shared/f11.png' },
+            { id: 11, mid: 3, fid: 4, name: "Andrew", surname: "Windsor", title: "Duke of York", gender: "male", photo: 'https://cdn.balkan.app/shared/f12.png' },
+            { id: 12, mid: 3, fid: 4, name: "Edward", surname: "Windsor", title: "Earl of Wessex", gender: "male", photo: 'https://cdn.balkan.app/shared/f13.png' },
 
-            // Prince Andrew
-            { id: 11, mid: 3, fid: 4, name: "Prince Andrew", title: "Duke of York", gender: "male", photo: 'https://cdn.balkan.app/shared/f12.png' },
-            
-            // Princess Anne
-            { id: 10, mid: 3, fid: 4, name: "Anne", title: "Princess Royal", gender: "female", photo: 'https://cdn.balkan.app/shared/f11.png' },
-            
-            // Prince Edward
-            { id: 12, mid: 3, fid: 4, name: "Prince Edward", title: "Earl of Wessex", gender: "male", photo: 'https://cdn.balkan.app/shared/f13.png' },
+            // Generation 4 (Charles & Diana's children)
+            { id: 8, mid: 7, fid: 5, name: "William", surname: "Windsor", title: "Duke of Cambridge", gender: "male", photo: 'https://cdn.balkan.app/shared/f14.png' },
+            { id: 9, mid: 7, fid: 5, name: "Harry", surname: "Windsor", title: "Duke of Sussex", gender: "male", photo: 'https://cdn.balkan.app/shared/f15.png' },
 
-
-            // =================================================================
-            // Generation 4 (Children of Charles and Diana)
-            // mid: 7 (Diana), fid: 5 (Charles)
-            // =================================================================
-            { id: 8, mid: 7, fid: 5, name: "Prince William", title: "Duke of Cambridge", gender: "male", photo: 'https://cdn.balkan.app/shared/f14.png' },
-            { id: 9, mid: 7, fid: 5, name: "Prince Harry", title: "Duke of Sussex", gender: "male", photo: 'https://cdn.balkan.app/shared/f15.png' },
-            
-            // =================================================================
-            // Generation 5 (William's Spouse and Children - to match the image style)
-            // =================================================================
-            { id: 14, pids: [8], name: "Catherine", title: "Duchess of Cambridge", gender: "female", photo: 'https://cdn.balkan.app/shared/f16.png' },
-            { id: 15, mid: 14, fid: 8, name: "Prince George", title: "The Prince", gender: "male", photo: 'https://cdn.balkan.app/shared/f17.png' },
-            { id: 16, mid: 14, fid: 8, name: "Princess Charlotte", title: "The Princess", gender: "female", photo: 'https://cdn.balkan.app/shared/f18.png' },
-            
+            // Generation 5 (William's family)
+            { id: 14, pids: [8], name: "Catherine", surname: "Middleton", title: "Duchess of Cambridge", gender: "female", photo: 'https://cdn.balkan.app/shared/f16.png' },
+            { id: 15, mid: 14, fid: 8, name: "George", surname: "Windsor", title: "Prince", gender: "male", photo: 'https://cdn.balkan.app/shared/f17.png' },
+            { id: 16, mid: 14, fid: 8, name: "Charlotte", surname: "Windsor", title: "Princess", gender: "female", photo: 'https://cdn.balkan.app/shared/f18.png' }
         ]);
     </script>
 </body>
